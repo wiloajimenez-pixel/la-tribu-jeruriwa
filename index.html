@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pueblo Je'eruriwa - Cultura y Resistencia</title>
+    <meta name="description"
+        content="Información sobre el Pueblo Indígena Je'eruriwa: historia, ubicación, costumbres y situación actual.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0f1c15;
+            --secondary-bg: #1a2e22;
+            --accent-color: #d4a373;
+            --text-color: #e0e0e0;
+            --highlight: #606c38;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --gradient-hero: linear-gradient(135deg, #283618 0%, #0f1c15 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-color);
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(15, 28, 21, 0.5), rgba(15, 28, 21, 0.8)), url('OWEN.jpeg') no-repeat center center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, var(--primary-bg) 90%);
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: var(--highlight);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s, background 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #4d5b29;
+        }
+
+        /* Cards Section */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 0;
+            /* Remove padding to let image fill top */
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            /* Clip image corners */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Content Sections */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        .info-block {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .info-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-visual {
+            flex: 1;
+            height: 300px;
+            background: var(--secondary-bg);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--secondary-bg);
+            margin-top: 3rem;
+            color: #888;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .info-block,
+            .info-block.reverse {
+                flex-direction: column;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            /* Simplified for demo */
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Je'eruriwa</div>
+        <nav>
+            <ul>
+                <li><a href="#about">Quiénes Somos</a></li>
+                <li><a href="#population">Población</a></li>
+                <li><a href="#location">Ubicación</a></li>
+                <li><a href="#culture">Cultura</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pueblo Je'eruriwa</h1>
+            <p>Guardianes del Mirití Paraná, una historia de resistencia y memoria viva.</p>
+            <a href="#about" class="btn">Conoce Nuestra Historia</a>
+        </div>
+    </section>
+
+    <div class="container" id="about">
+        <h2 class="section-title">Nuestra Esencia</h2>
+
+        <div class="grid">
+            <div class="card">
+                <img src="12.jpeg" alt="Selva del Mirití Paraná" class="card-image">
+                <div class="card-content">
+                    <h3>Origen Ancestral</h3>
+                    <p>Nuestra raíz se encuentra en el Mirití Paraná, departamento de Amazonas. Somos hijos de la selva
+                        y el
+                        agua.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="14 (1).jpg" alt="Riesgo de Extinción" class="card-image">
+                <div class="card-content">
+                    <h3>Riesgo de Extinción</h3>
+                    <p>La Corte Constitucional ha reconocido nuestro riesgo inminente de exterminio físico y cultural.
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="lucha por resguardo.jpg" alt="Lucha por el Resguardo" class="card-image">
+                <div class="card-content">
+                    <h3>Lucha por el Resguardo</h3>
+                    <p>En Medina, Cundinamarca, trabajamos incansablemente para el reconocimiento de nuestro territorio.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="population">
+        <div class="info-block">
+            <div class="info-text">
+                <h2>Población Crítica</h2>
+                <p>Actualmente, nuestra comunidad no supera las 90 personas. Cada abuelo, cada niño, es vital para la
+                    supervivencia de nuestra identidad. El desplazamiento forzado ha fragmentado nuestras familias,
+                    dispersándonos lejos de nuestro hogar espiritual.</p>
+            </div>
+            <div class="info-visual">
+                <span style="font-size: 4rem; font-weight: 700; color: var(--accent-color);">
+                    < 90 </span>
+                        <p style="font-size: 1rem; margin-top: 10px; color: #aaa;">Personas</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="location">
+        <div class="info-block reverse">
+            <div class="info-text">
+                <h2>Ubicación y Desplazamiento</h2>
+                <p>La violencia y el despojo nos han obligado a dejar el Mirití Paraná. Hoy nos encontramos dispersos
+                    en:</p>
+                <ul style="list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                    <li
+                        style="background: var(--highlight); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+                        Leticia (Amazonas)</li>
+                    <li
+                        style="background: var(--highlight); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+                        La Pedrera (Amazonas)</li>
+                    <li
+                        style="background: var(--highlight); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+                        Villavicencio (Meta)</li>
+                    <li
+                        style="background: var(--highlight); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+                        Medina (Cundinamarca)</li>
+                </ul>
+            </div>
+            <div class="info-visual">
+                <span>📍</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="culture">
+        <h2 class="section-title">Cultura y Costumbres</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+            La cultura Je'eruriwa está intrínsecamente ligada al territorio y a la memoria de los ancestros.
+            A pesar del desplazamiento, las prácticas de gobierno propio y la transmisión oral de saberes siguen vivas.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-content">
+                    <h3>Conexión Espiritual</h3>
+                    <p>El territorio no es solo tierra, es el espacio donde conviven los espíritus, los animales y los
+                        humanos. La salud del territorio es la salud del pueblo.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>La Palabra de Vida</h3>
+                    <p>La historia y las leyes se transmiten de generación en generación a través de la oralidad. Los
+                        abuelos son las bibliotecas vivas de la comunidad.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Gobierno Propio</h3>
+                    <p>La autoridad se ejerce a través del consejo y la toma de decisiones colectivas, fortaleciendo la
+                        autonomía frente a las amenazas externas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Resistencia Je'eruriwa. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+
+</html>
